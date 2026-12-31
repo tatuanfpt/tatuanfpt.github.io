@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuan Ta, senior iOS engineer</title>
+<meta name="description" content="Portfolio of Tuan Ta, a senior iOS engineer with more than 8 years in mobile development.">
+<!-- DRAFT: remove the next line once every .todo box is filled in. -->
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+<header class="band blue"><div class="in">
+<nav aria-label="Main"><a href="./">Tuan Ta</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<div class="hero">
+<div>
+<h1>Senior iOS engineer with 8+ years in mobile</h1>
+<p>I build native apps in Swift, and I write down how they work, including the parts I would change.</p>
+<div class="btns"><a class="btn" href="work/e2ee-messaging.html">Read the encryption case study</a><a class="btn alt" href="https://github.com/tatuanfpt">GitHub</a></div>
+</div>
+<figure class="wire">
+<div class="phone"><div class="scr"><b>Sender</b><span class="msg">Long run at 5?</span></div></div>
+<div class="phone"><div class="scr"><b>Receiver</b><span class="msg got">Long run at 5?</span></div></div>
+<div class="srv">What the server stores<code>q83vEjRWeJCrze8SNFZ4kKvN7xI0VniQ…</code></div>
+<figcaption>Illustration of my end-to-end encrypted chat demo. Sample text and ciphertext.</figcaption>
+</figure>
+</div></div></header>
+
+<main>
+<section class="band" id="work"><div class="in">
+<h2>Selected work</h2>
+<div class="work">
+<div><h3><a href="work/e2ee-messaging.html">End-to-end encrypted chat</a></h3><p class="meta">Personal project. SwiftUI, Combine, CryptoKit, Socket.IO</p></div>
+<div><p>Messages are encrypted on the device with AES-GCM, using a key derived from a P-256 key agreement. The server relays and stores only ciphertext. The case study covers the design, and what stands between this demo and a shippable app.</p><p><a href="https://github.com/tatuanfpt/E2EE-iOS">Source</a> · <a href="https://youtu.be/E7nWm1vfdTE">Demo video</a></p></div>
+</div>
+<div class="work">
+<div><h3>GitHub users browser</h3><p class="meta">Personal project. UIKit, MVVM, Core Data, XCTest</p></div>
+<div><p>A paginated user list that loads from a Core Data cache first, then the network. The service and repository sit behind protocols, so 15 unit tests cover paging, search, caching and errors without a live API.</p><p><a href="https://github.com/tatuanfpt/github_users_app_iOS">Source</a></p></div>
+</div>
+<div class="work">
+<div><h3>A production app</h3><p class="meta">Professional work</p></div>
+<div><p class="todo"><strong>To fill in:</strong> one shipped app. The problem, your role and team size, one hard decision, and one measured result such as crash-free rate, launch time or release frequency. Copy <code>work/_template.html</code> for the full page. Check what your employer lets you publish.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="experience" style="background:var(--code)"><div class="in">
+<h2>Experience</h2>
+<div class="cols">
+<div><h3>Engineering</h3><p class="todo"><strong>To fill in:</strong> companies, roles, dates, and the apps you shipped with App Store links.</p></div>
+<div><h3>Leading</h3><p class="todo"><strong>To fill in:</strong> people led or mentored, hiring, code review and release practices you introduced, and what changed as a result.</p></div>
+<div><h3>Next role</h3><p class="todo"><strong>To fill in:</strong> the role you want (staff engineer, tech lead or engineering manager), location, and remote preference.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="contact"><div class="in">
+<h2>Contact</h2>
+<p>Code and contributions are on <a href="https://github.com/tatuanfpt">GitHub</a>.</p>
+<p class="todo"><strong>To fill in:</strong> a public email address, LinkedIn, and a CV in PDF.</p>
+</div></section>
+</main>
+<footer><div class="in">Tuan Ta. Plain HTML and CSS, hosted on GitHub Pages.</div></footer>
+</body>
+</html>

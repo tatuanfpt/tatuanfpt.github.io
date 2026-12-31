@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>End-to-end encrypted chat, Tuan Ta</title>
+<meta name="description" content="How an iOS chat demo keeps message text away from its server, and what it still needs before shipping.">
+<!-- DRAFT: remove the next line once reviewed. -->
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="band blue"><div class="in">
+<nav aria-label="Main"><a href="../">Tuan Ta</a><a href="../#work">Work</a><a href="../#contact">Contact</a></nav>
+<h1>A chat server that cannot read the chat</h1>
+<p>An iOS demo where messages are encrypted before they leave the phone. SwiftUI, Combine and CryptoKit, with a small Node.js server.</p>
+<div class="btns"><a class="btn" href="https://github.com/tatuanfpt/E2EE-iOS">Source</a><a class="btn alt" href="https://youtu.be/E7nWm1vfdTE">Demo video</a></div>
+</div></header>
+<main class="band"><article>
+<section><h2>The problem</h2>
+<p>A chat server has to deliver messages, store history and introduce users to each other. None of that requires reading the messages. The goal was a server that does all three while holding only ciphertext.</p></section>
+
+<section><h2>How a message travels</h2>
+<ol>
+<li>At login, the app generates a P-256 key pair and uploads only the public key.</li>
+<li>Opening a chat fetches the other person's public key and a salt for the conversation.</li>
+<li>Both phones derive the same 256-bit key, using Diffie-Hellman key agreement and HKDF with SHA-256.</li>
+<li>Each message is sealed with AES-GCM and sent over Socket.IO. The server stores the sealed bytes and forwards them.</li>
+</ol>
+<pre><code>let secret = try privateKey.sharedSecretFromKeyAgreement(with: publicKey)
+let key = secret.hkdfDerivedSymmetricKey(
+    using: SHA256.self, salt: salt,
+    sharedInfo: sharedInfo, outputByteCount: 32)
+
+let sealed = try AES.GCM.seal(plainText, using: key)</code></pre>
+<p class="meta">Condensed from the repository.</p>
+<p>AES-GCM also authenticates the message, so altered ciphertext fails to open. CryptoKit generates a fresh nonce for every seal.</p></section>
+
+<section><h2>Structure</h2>
+<p>The code separates the app from a messaging SDK. The SDK has use cases at its centre, protocol modules for encryption, key storage and networking around them, and concrete CryptoKit, URLSession and Socket.IO types at the edge. Changing where keys are stored means writing one new type.</p></section>
+
+<section><h2>What it needs before shipping</h2>
+<p>This is a demo. Reviewing it as if it were going to production, I would fix these first:</p>
+<ul>
+<li><strong>Key storage.</strong> Private keys are in <code>UserDefaults</code>. They belong in the Keychain, or in the Secure Enclave.</li>
+<li><strong>Key lifetime.</strong> Each login creates a new key pair, so earlier messages can no longer be decrypted.</li>
+<li><strong>Trust in public keys.</strong> The app accepts whatever key the server returns, so a malicious server could substitute its own. Users need a way to verify keys.</li>
+<li><strong>Forward secrecy.</strong> One key covers a whole conversation. A ratchet, as in the Signal protocol, would limit the damage of a leaked key.</li>
+<li><strong>Accounts and transport.</strong> The server does not check passwords, and the demo talks to localhost over plain HTTP.</li>
+<li><strong>Tests.</strong> There are none yet. Encrypt and decrypt round trips and tampered messages come first.</li>
+</ul></section>
+
+<section><h2>In my own words</h2>
+<p class="todo"><strong>To fill in:</strong> why you built this, what surprised you, and which trade-off you would defend in an interview.</p></section>
+</article></main>
+<footer><div class="in"><a href="../#work">Back to all work</a></div></footer>
+</body>
+</html>
